@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -70,7 +70,27 @@ jobs:
         run: ./gradlew --no-daemon testDebugUnitTest
 
       - name: Run Android Lint
+        id: lint
+        continue-on-error: true
         run: ./gradlew --no-daemon lintDebug
+
+      - name: Surface Lint errors if any
+        if: steps.lint.outcome == 'failure'
+        shell: bash
+        run: |
+          REPORT="app/build/reports/lint-results-debug.txt"
+          if [ -f "$REPORT" ]; then
+            grep -n "Error:" -A 2 "$REPORT" | head -n 40 | while IFS= read -r line; do
+              echo "::error title=Android Lint::$line"
+            done
+            echo "### Android Lint Errors" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error title=Android Lint::lintDebug failed without generating lint-results-debug.txt"
+          fi
+          exit 1
 
       - name: Build Debug & Release APKs
         run: ./gradlew --no-daemon assembleDebug assembleRelease
@@ -89,6 +109,7 @@ jobs:
             exit 1
           fi
           echo "Verified: ZERO android.permission.INTERNET in merged release manifest."
+          echo "::notice title=Privacy Audit::ZERO android.permission.INTERNET in merged release manifest."
 
       - name: Verify release APK size is under 3 MB
         shell: bash
@@ -102,6 +123,7 @@ jobs:
           DBG_MB=$(awk "BEGIN {printf \"%.2f\", $DBG_BYTES / 1048576}")
           echo "Release APK: $RELEASE_APK ($REL_BYTES bytes / ${REL_MB} MB)"
           echo "Debug APK:   $DEBUG_APK ($DBG_BYTES bytes / ${DBG_MB} MB)"
+          echo "::notice title=APK Sizes::Release: ${REL_MB} MB ($REL_BYTES bytes) | Debug: ${DBG_MB} MB ($DBG_BYTES bytes)"
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             {
               echo "### Blackout Build Summary"
