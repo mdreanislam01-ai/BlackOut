@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist phone frame silhouette centered in the 66dp safe zone -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M41,28 L67,28 C70.87,28 74,31.13 74,35 L74,73 C74,76.87 70.87,80 67,80 L41,80 C37.13,80 34,76.87 34,73 L34,35 C34,31.13 37.13,28 41,28 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2" />
+    <!-- Padlock shackle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M48,51 L48,45.5 C48,42.19 50.69,39.5 54,39.5 C57.31,39.5 60,42.19 60,45.5 L60,51"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+    <!-- Padlock body with crescent moon cutout (evenOdd) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M46.5,51 L61.5,51 C63.16,51 64.5,52.34 64.5,54 L64.5,64 C64.5,65.66 63.16,67 61.5,67 L46.5,67 C44.84,67 43.5,65.66 43.5,64 L43.5,54 C43.5,52.34 44.84,51 46.5,51 Z M56.4,54.7 A4.6,4.6 0 1,0 59.3,61.6 A3.7,3.7 0 1,1 56.4,54.7 Z" />
+</vector>

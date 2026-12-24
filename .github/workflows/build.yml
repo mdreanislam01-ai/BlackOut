@@ -1,0 +1,161 @@
+name: Build Blackout APK
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test, Lint, Audit & Build APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare release signing keystore
+        id: keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Using repository release keystore secret."
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          else
+            echo "No release keystore secrets configured; generating ephemeral keystore so release APK is installable."
+            keytool -genkeypair -v \
+              -keystore "$RUNNER_TEMP/ephemeral-release.keystore" \
+              -storepass blackout-ci \
+              -alias blackout \
+              -keypass blackout-ci \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 3650 \
+              -dname "CN=Blackout CI,O=Blackout,C=US"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/ephemeral-release.keystore" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=blackout-ci" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=blackout" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=blackout-ci" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Run Android Lint
+        id: lint
+        continue-on-error: true
+        run: ./gradlew --no-daemon lintDebug
+
+      - name: Surface Lint errors if any
+        if: steps.lint.outcome == 'failure'
+        shell: bash
+        run: |
+          REPORT="app/build/reports/lint-results-debug.txt"
+          if [ -f "$REPORT" ]; then
+            grep -n "Error:" -A 2 "$REPORT" | head -n 40 | while IFS= read -r line; do
+              echo "::error title=Android Lint::$line"
+            done
+            echo "### Android Lint Errors" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error title=Android Lint::lintDebug failed without generating lint-results-debug.txt"
+          fi
+          exit 1
+
+      - name: Build Debug & Release APKs
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+
+      - name: Verify zero INTERNET permission in merged manifest
+        shell: bash
+        run: |
+          MANIFEST="app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml"
+          if [ ! -f "$MANIFEST" ]; then
+            MANIFEST=$(find app/build/intermediates/merged_manifest/release -name "AndroidManifest.xml" | head -n 1)
+          fi
+          echo "Inspecting merged manifest: $MANIFEST"
+          cat "$MANIFEST"
+          python3 - "$MANIFEST" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          manifest = sys.argv[1]
+          tree = ET.parse(manifest)
+          ns = "{http://schemas.android.com/apk/res/android}"
+          perms = [el.attrib.get(f"{ns}name", "") for el in tree.getroot().findall("uses-permission")]
+          perms_sdk23 = [el.attrib.get(f"{ns}name", "") for el in tree.getroot().findall("uses-permission-sdk-23")]
+          all_perms = perms + perms_sdk23
+          print(f"::notice title=Merged Permissions::{', '.join(all_perms)}")
+          forbidden = [p for p in all_perms if "INTERNET" in p.upper() or "NETWORK_STATE" in p.upper()]
+          if forbidden:
+              print(f"::error title=Privacy Audit::Forbidden network permission(s) found: {forbidden}")
+              sys.exit(1)
+          print("::notice title=Privacy Audit::Verified ZERO INTERNET or network permissions in merged release manifest.")
+          PY
+
+      - name: Verify release APK size is under 3 MB
+        shell: bash
+        run: |
+          RELEASE_APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          DEBUG_APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          REL_BYTES=$(stat -c%s "$RELEASE_APK")
+          DBG_BYTES=$(stat -c%s "$DEBUG_APK")
+          LIMIT_BYTES=$((3 * 1024 * 1024))
+          REL_MB=$(awk "BEGIN {printf \"%.2f\", $REL_BYTES / 1048576}")
+          DBG_MB=$(awk "BEGIN {printf \"%.2f\", $DBG_BYTES / 1048576}")
+          echo "Release APK: $RELEASE_APK ($REL_BYTES bytes / ${REL_MB} MB)"
+          echo "Debug APK:   $DEBUG_APK ($DBG_BYTES bytes / ${DBG_MB} MB)"
+          echo "::notice title=APK Sizes::Release: ${REL_MB} MB ($REL_BYTES bytes) | Debug: ${DBG_MB} MB ($DBG_BYTES bytes)"
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### Blackout Build Summary"
+              echo "- **Release APK:** \`${REL_MB} MB\` ($REL_BYTES bytes)"
+              echo "- **Debug APK:** \`${DBG_MB} MB\` ($DBG_BYTES bytes)"
+              echo "- **INTERNET permission:** None (verified in merged release manifest)"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$REL_BYTES" -ge "$LIMIT_BYTES" ]; then
+            echo "::error::Release APK (${REL_MB} MB) exceeded 3.00 MB limit!"
+            exit 1
+          fi
+
+      - name: Upload Release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Blackout-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Blackout-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
