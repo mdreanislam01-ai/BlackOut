@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Blackout</string>
+    <string name="app_tagline">AMOLED Black Screen Overlay</string>
+    <string name="tile_label">Blackout</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Blackout Controls</string>
+    <string name="notification_channel_desc">Persistent quick controls to activate or stop the pure black overlay.</string>
+    <string name="notification_title_ready">Blackout is ready</string>
+    <string name="notification_text_ready">Tap below to turn your screen pure black while media keeps playing.</string>
+    <string name="notification_title_active">Blackout is active</string>
+    <string name="notification_text_active">Screen is dimmed pure black. Tap Unlock to restore touch controls.</string>
+    <string name="notification_action_turn_on">Turn On</string>
+    <string name="notification_action_unlock">Unlock</string>
+    <string name="notification_action_stop">Stop Service</string>
+    <string name="notification_sleep_suffix">Auto-off in %1$s</string>
+
+    <!-- Tile subtitles (API 29+) -->
+    <string name="tile_state_active">Active</string>
+    <string name="tile_state_ready">Ready</string>
+    <string name="tile_state_no_permission">Needs permission</string>
+
+    <!-- Overlay hints -->
+    <string name="hint_double_tap">Double-tap anywhere to unlock</string>
+    <string name="hint_slide_to_unlock">Slide to unlock</string>
+    <string name="hint_long_press">Hold anywhere for 1s to unlock</string>
+    <string name="hint_hold_progress">Keep holding…</string>
+    <string name="accessibility_floating_button">Blackout floating trigger. Tap to turn screen black, hold to open settings.</string>
+    <string name="accessibility_overlay">Blackout pure black screen overlay</string>
+
+    <!-- Main screen: privacy badge -->
+    <string name="privacy_badge">100% Offline • Zero Internet Permission • No Tracking</string>
+
+    <!-- Main screen: permissions card -->
+    <string name="section_permissions">Permissions</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Required to show the pure black overlay and floating button.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Recommended for quick Turn On / Stop controls in the shade.</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_required">Required</string>
+    <string name="status_optional">Optional</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_all_ready">All permissions ready</string>
+
+    <!-- Main screen: quick action -->
+    <string name="action_blackout_now">Turn Screen Black Now</string>
+    <string name="action_blackout_active">Blackout Active</string>
+    <string name="action_stop_service">Stop Service</string>
+    <string name="service_running_status">Background controls running</string>
+    <string name="service_stopped_status">Background controls stopped</string>
+
+    <!-- Main screen: floating button -->
+    <string name="section_floating">Floating Trigger Button</string>
+    <string name="master_floating_title">Show Floating Button</string>
+    <string name="master_floating_desc">Draggable edge-snapping lock button. Tap to blackout, hold for settings.</string>
+    <string name="floating_opacity_label">Button Opacity</string>
+    <string name="floating_size_label">Button Size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+
+    <!-- Main screen: unlock behavior -->
+    <string name="section_unlock">Unlock &amp; Overlay</string>
+    <string name="unlock_method_label">Unlock Method</string>
+    <string name="unlock_double_tap">Double-Tap</string>
+    <string name="unlock_slide">Slide</string>
+    <string name="unlock_long_press">Long-Press</string>
+    <string name="toggle_hint_title">Show Unlock Hint</string>
+    <string name="toggle_hint_desc">Briefly show a faint unlock guide for 2 seconds (also pulses on single tap).</string>
+    <string name="toggle_min_brightness_title">Minimum Hardware Brightness</string>
+    <string name="toggle_min_brightness_desc">Dims backlight to lowest level while active — saves extra power on LCD &amp; OLED.</string>
+    <string name="toggle_haptics_title">Haptic Feedback</string>
+    <string name="toggle_haptics_desc">Subtle vibration when locking, unlocking, or completing the slider.</string>
+
+    <!-- Main screen: clock & burn-in -->
+    <string name="section_clock">Always-On Dim Clock</string>
+    <string name="toggle_clock_title">Show Dim Clock &amp; Battery</string>
+    <string name="toggle_clock_desc">Displays time and battery on the black screen and shifts position every 60s to prevent burn-in.</string>
+    <string name="clock_opacity_label">Clock Brightness</string>
+
+    <!-- Main screen: smart extras -->
+    <string name="section_extras">Pocket Mode &amp; Automation</string>
+    <string name="toggle_pocket_title">Proximity Pocket Mode</string>
+    <string name="toggle_pocket_desc">Automatically activates when the top sensor is covered (pocket or face-down).</string>
+    <string name="toggle_pocket_unavailable">Proximity sensor not detected on this device.</string>
+    <string name="toggle_boot_title">Auto-Start on Boot</string>
+    <string name="toggle_boot_desc">Restart the floating button automatically after device reboot.</string>
+    <string name="sleep_timer_label">Sleep Timer (Allow Screen Off)</string>
+    <string name="timer_off">Off</string>
+    <string name="timer_15m">15m</string>
+    <string name="timer_30m">30m</string>
+    <string name="timer_60m">60m</string>
+    <string name="timer_90m">90m</string>
+
+    <!-- Footer / tip -->
+    <string name="tip_quick_tile">Tip: Add the Blackout tile to your Quick Settings panel for instant one-tap toggling from any app.</string>
+    <string name="toast_need_overlay">Please grant Display Over Other Apps permission first.</string>
+    <string name="toast_overlay_error">Could not show overlay. Check display-over-apps permission.</string>
+    <string name="toast_service_blocked">Background start was blocked by Android battery restrictions.</string>
+    <string name="format_percent">%1$d%%</string>
+    <string name="footer_version">Blackout v1.0.0 • Open Source (MIT)</string>
+</resources>

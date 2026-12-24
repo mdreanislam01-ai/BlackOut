@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Blackout</string>
+    <string name="app_tagline">AMOLED ব্ল্যাক স্ক্রিন ওভারলে</string>
+    <string name="tile_label">Blackout</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Blackout কন্ট্রোল</string>
+    <string name="notification_channel_desc">কালো স্ক্রিন ওভারলে চালু বা বন্ধ করার স্থায়ী নোটিফিকেশন কন্ট্রোল।</string>
+    <string name="notification_title_ready">Blackout প্রস্তুত</string>
+    <string name="notification_text_ready">ভিডিও চালু রেখে স্ক্রিন সম্পূর্ণ কালো করতে নিচে ট্যাপ করুন।</string>
+    <string name="notification_title_active">Blackout চালু আছে</string>
+    <string name="notification_text_active">স্ক্রিন সম্পূর্ণ কালো অবস্থায় আছে। আনলক করতে ট্যাপ করুন।</string>
+    <string name="notification_action_turn_on">চালু করুন</string>
+    <string name="notification_action_unlock">আনলক</string>
+    <string name="notification_action_stop">বন্ধ করুন</string>
+    <string name="notification_sleep_suffix">অটো-অফ: %1$s</string>
+
+    <!-- Tile subtitles -->
+    <string name="tile_state_active">চালু</string>
+    <string name="tile_state_ready">প্রস্তুত</string>
+    <string name="tile_state_no_permission">অনুমতি প্রয়োজন</string>
+
+    <!-- Overlay hints -->
+    <string name="hint_double_tap">আনলক করতে যেকোনো জায়গায় ডাবল-ট্যাপ করুন</string>
+    <string name="hint_slide_to_unlock">আনলক করতে স্লাইড করুন</string>
+    <string name="hint_long_press">আনলক করতে ১ সেকেন্ড চেপে ধরুন</string>
+    <string name="hint_hold_progress">চেপে ধরে রাখুন…</string>
+    <string name="accessibility_floating_button">Blackout ফ্লোটিং বাটন। কালো করতে ট্যাপ করুন, সেটিংসের জন্য চেপে ধরুন।</string>
+    <string name="accessibility_overlay">Blackout কালো স্ক্রিন ওভারলে</string>
+
+    <!-- Privacy badge -->
+    <string name="privacy_badge">১০০% অফলাইন • ইন্টারনেট অনুমতি নেই • কোনো ট্র্যাকিং নেই</string>
+
+    <!-- Permissions -->
+    <string name="section_permissions">অনুমতিসমূহ</string>
+    <string name="perm_overlay_title">অন্য অ্যাপের ওপর দেখান</string>
+    <string name="perm_overlay_desc">কালো স্ক্রিন ওভারলে ও ফ্লোটিং বাটন দেখানোর জন্য আবশ্যক।</string>
+    <string name="perm_notif_title">নোটিফিকেশন</string>
+    <string name="perm_notif_desc">নোটিফিকেশন বার থেকে দ্রুত চালু বা বন্ধ করার জন্য সহায়ক।</string>
+    <string name="status_granted">প্রদত্ত</string>
+    <string name="status_required">আবশ্যক</string>
+    <string name="status_optional">ঐচ্ছিক</string>
+    <string name="action_grant">অনুমতি দিন</string>
+    <string name="action_all_ready">সব অনুমতি প্রস্তুত</string>
+
+    <!-- Quick action -->
+    <string name="action_blackout_now">এখনই স্ক্রিন কালো করুন</string>
+    <string name="action_blackout_active">Blackout চালু</string>
+    <string name="action_stop_service">সার্ভিস বন্ধ করুন</string>
+    <string name="service_running_status">ব্যাকগ্রাউন্ড কন্ট্রোল চালু আছে</string>
+    <string name="service_stopped_status">ব্যাকগ্রাউন্ড কন্ট্রোল বন্ধ আছে</string>
+
+    <!-- Floating button -->
+    <string name="section_floating">ফ্লোটিং বাটন</string>
+    <string name="master_floating_title">ফ্লোটিং বাটন দেখান</string>
+    <string name="master_floating_desc">টেনে স্ক্রিনের কিনারায় বসানো যায়। ট্যাপে কালো, চেপে ধরলে সেটিংস।</string>
+    <string name="floating_opacity_label">বাটনের স্বচ্ছতা</string>
+    <string name="floating_size_label">বাটনের আকার</string>
+    <string name="size_small">ছোট</string>
+    <string name="size_medium">মাঝারি</string>
+    <string name="size_large">বড়</string>
+
+    <!-- Unlock -->
+    <string name="section_unlock">আনলক ও ওভারলে</string>
+    <string name="unlock_method_label">আনলক পদ্ধতি</string>
+    <string name="unlock_double_tap">ডাবল-ট্যাপ</string>
+    <string name="unlock_slide">স্লাইড</string>
+    <string name="unlock_long_press">লং-প্রেস</string>
+    <string name="toggle_hint_title">আনলক নির্দেশনা দেখান</string>
+    <string name="toggle_hint_desc">২ সেকেন্ডের জন্য হালকা নির্দেশনা দেখাবে (সিঙ্গেল-ট্যাপেও দেখা যাবে)।</string>
+    <string name="toggle_min_brightness_title">সর্বনিম্ন ব্রাইটনেস</string>
+    <string name="toggle_min_brightness_desc">চালু থাকলে ব্যাকলাইট একদম কমিয়ে দেয় — LCD ও OLED উভয়েই ব্যাটারি বাঁচায়।</string>
+    <string name="toggle_haptics_title">হ্যাপটিক ভাইব্রেশন</string>
+    <string name="toggle_haptics_desc">লক, আনলক ও স্লাইড করার সময় হালকা ভাইব্রেশন দেবে।</string>
+
+    <!-- Clock -->
+    <string name="section_clock">অলওয়েজ-অন ডিম ঘড়ি</string>
+    <string name="toggle_clock_title">হালকা ঘড়ি ও ব্যাটারি দেখান</string>
+    <string name="toggle_clock_desc">বার্ন-ইন রোধে প্রতি ৬০ সেকেন্ডে ঘড়ির অবস্থান সামান্য পরিবর্তিত হয়।</string>
+    <string name="clock_opacity_label">ঘড়ির উজ্জ্বলতা</string>
+
+    <!-- Extras -->
+    <string name="section_extras">পকেট মোড ও অটোমেশন</string>
+    <string name="toggle_pocket_title">প্রক্সিমিটি পকেট মোড</string>
+    <string name="toggle_pocket_desc">উপরের সেন্সর ঢেকে গেলে (পকেটে বা উল্টে রাখলে) স্বয়ংক্রিয়ভাবে কালো হবে।</string>
+    <string name="toggle_pocket_unavailable">এই ডিভাইসে প্রক্সিমিটি সেন্সর পাওয়া যায়নি।</string>
+    <string name="toggle_boot_title">বুট হলে স্বয়ংক্রিয় চালু</string>
+    <string name="toggle_boot_desc">ফোন রিস্টার্টের পর ফ্লোটিং বাটন নিজে থেকেই চালু হবে।</string>
+    <string name="sleep_timer_label">স্লিপ টাইমার (স্ক্রিন বন্ধের অনুমতি)</string>
+    <string name="timer_off">বন্ধ</string>
+    <string name="timer_15m">১৫মি</string>
+    <string name="timer_30m">৩০মি</string>
+    <string name="timer_60m">৬০মি</string>
+    <string name="timer_90m">৯০মি</string>
+
+    <!-- Footer -->
+    <string name="tip_quick_tile">টিপস: যেকোনো অ্যাপ থেকে এক ট্যাপে ব্যবহার করতে Quick Settings প্যানেলে Blackout টাইল যোগ করুন।</string>
+    <string name="toast_need_overlay">প্রথমে অন্য অ্যাপের ওপর দেখানোর অনুমতি দিন।</string>
+    <string name="toast_overlay_error">ওভারলে দেখানো যায়নি। অনুমতি পরীক্ষা করুন।</string>
+    <string name="toast_service_blocked">অ্যান্ড্রয়েডের ব্যাটারি সীমাবদ্ধতার কারণে ব্যাকগ্রাউন্ড চালু হয়নি।</string>
+    <string name="format_percent">%1$d%%</string>
+    <string name="footer_version">Blackout v1.0.0 • ওপেন সোর্স (MIT)</string>
+</resources>
