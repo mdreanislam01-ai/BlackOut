@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- STRICT PRIVACY: Intentionally NO android.permission.INTERNET -->
+    <!-- Strictly offline: no network permission declared -->
 
     <!-- Required to display the pure black screen overlay and floating trigger button -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />

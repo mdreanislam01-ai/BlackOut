@@ -104,12 +104,21 @@ jobs:
           fi
           echo "Inspecting merged manifest: $MANIFEST"
           cat "$MANIFEST"
-          if grep -qi "android.permission.INTERNET" "$MANIFEST"; then
-            echo "::error::Merged release manifest unexpectedly contains android.permission.INTERNET!"
-            exit 1
-          fi
-          echo "Verified: ZERO android.permission.INTERNET in merged release manifest."
-          echo "::notice title=Privacy Audit::ZERO android.permission.INTERNET in merged release manifest."
+          python3 - "$MANIFEST" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          manifest = sys.argv[1]
+          tree = ET.parse(manifest)
+          ns = "{http://schemas.android.com/apk/res/android}"
+          perms = [el.attrib.get(f"{ns}name", "") for el in tree.getroot().findall("uses-permission")]
+          perms_sdk23 = [el.attrib.get(f"{ns}name", "") for el in tree.getroot().findall("uses-permission-sdk-23")]
+          all_perms = perms + perms_sdk23
+          print(f"::notice title=Merged Permissions::{', '.join(all_perms)}")
+          forbidden = [p for p in all_perms if "INTERNET" in p.upper() or "NETWORK_STATE" in p.upper()]
+          if forbidden:
+              print(f"::error title=Privacy Audit::Forbidden network permission(s) found: {forbidden}")
+              sys.exit(1)
+          print("::notice title=Privacy Audit::Verified ZERO INTERNET or network permissions in merged release manifest.")
+          PY
 
       - name: Verify release APK size is under 3 MB
         shell: bash
